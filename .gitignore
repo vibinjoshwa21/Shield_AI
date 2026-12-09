@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+backend/.env
+.env
+
+node_modules/
+
+ml/models/*.joblib
+ml/models/*_metrics.json
+
+.DS_Store
+*.log
+
+# Keep the folder tracked even if models are ignored
+!ml/models/.gitkeep
+
+# Test & build caches / tool artifacts
+.pytest_cache/
+.codex-finalizer/
+.ppt-build/
+.github/modernize/

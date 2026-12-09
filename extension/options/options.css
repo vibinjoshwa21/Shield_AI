@@ -1,0 +1,50 @@
+:root {
+  --bg-black: #05070d;
+  --neon-blue: #3fd0ff;
+  --emerald: #2ecc71;
+  --text-primary: #e8f1ff;
+  --text-muted: #8ba0c0;
+  --glass-bg: rgba(20, 30, 48, 0.55);
+  --glass-border: rgba(63, 208, 255, 0.18);
+}
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0%, #0e1a2e 0%, var(--bg-black) 60%);
+  color: var(--text-primary);
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 520px; margin: 0 auto; padding: 32px 20px; }
+h1 { font-size: 20px; margin-bottom: 20px; }
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+}
+.card h2 { font-size: 14px; margin: 0 0 12px; color: var(--neon-blue); }
+label { display: block; font-size: 12px; color: var(--text-muted); margin: 10px 0 4px; }
+input[type="text"], input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-primary); }
+.toggle input { width: auto; }
+.hint { font-size: 11px; color: var(--text-muted); margin-top: -4px; }
+.btn {
+  padding: 10px 16px;
+  border-radius: 9px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn.primary { background: linear-gradient(135deg, var(--neon-blue), #2a6fd6); color: #04101f; margin-top: 10px; }
+.btn.wide { width: 100%; }
+.status { display: block; margin-top: 8px; font-size: 12px; color: var(--emerald); }

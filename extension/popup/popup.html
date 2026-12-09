@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shield AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ─── HEADER ─── -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="shield-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 6v5c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V6L12 2z"
+              fill="url(#sg)" stroke="rgba(63,208,255,0.4)" stroke-width="0.5"/>
+            <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="sg" x1="3" y1="2" x2="21" y2="23">
+                <stop offset="0%" stop-color="#3fd0ff"/>
+                <stop offset="100%" stop-color="#2a6fd6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">Shield <em>AI</em></span>
+      </div>
+      <div class="header-actions">
+        <div class="scanning-chip" id="scanningChip">
+          <span class="spin-dot"></span>Scanning
+        </div>
+        <button id="settingsBtn" class="icon-btn" title="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── SITE ROW ─── -->
+    <div class="site-row">
+      <img id="siteFavicon" class="favicon" alt="" />
+      <div class="site-info">
+        <div id="siteName" class="site-name">Scanning…</div>
+        <div id="siteUrl" class="site-url"></div>
+      </div>
+      <span id="tlsBadge" class="tls-badge">—</span>
+    </div>
+
+    <!-- ─── MAIN SCORE CARD ─── -->
+    <div class="score-card" id="scoreCard">
+      <!-- Animated SVG ring -->
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <!-- bg ring -->
+          <circle cx="60" cy="60" r="50" class="ring-bg"/>
+          <!-- glow ring (colored, animated) -->
+          <circle cx="60" cy="60" r="50" class="ring-fill" id="ringFill"/>
+          <!-- inner glow circle -->
+          <circle cx="60" cy="60" r="36" class="ring-glow-circle" id="ringGlowCircle"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-score" id="ringScore">--</div>
+          <div class="ring-label">RISK</div>
+        </div>
+      </div>
+
+      <!-- Right side: level + quick metrics -->
+      <div class="score-right">
+        <div class="threat-pill" id="threatPill">Analyzing…</div>
+
+        <div class="quick-metrics">
+          <div class="qm">
+            <span class="qm-icon">🤖</span>
+            <div class="qm-body">
+              <div class="qm-val" id="qmConfidence">--</div>
+              <div class="qm-label">AI Confidence</div>
+            </div>
+          </div>
+          <div class="qm">
+            <span class="qm-icon">🔒</span>
+            <div class="qm-body">
+              <div class="qm-val" id="qmSsl">--</div>
+              <div class="qm-label">SSL</div>
+            </div>
+          </div>
+          <div class="qm">
+            <span class="qm-icon">📅</span>
+            <div class="qm-body">
+              <div class="qm-val" id="qmAge">--</div>
+              <div class="qm-label">Domain Age</div>
+            </div>
+          </div>
+          <div class="qm">
+            <span class="qm-icon">🛰️</span>
+            <div class="qm-body">
+              <div class="qm-val" id="qmIntel">--</div>
+              <div class="qm-label">Threat Intel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SCORE BAR STRIP ─── -->
+    <div class="score-bar-wrap">
+      <div class="score-bar-track">
+        <div class="score-bar-fill" id="scoreBarFill"></div>
+        <div class="score-bar-thumb" id="scoreBarThumb"></div>
+      </div>
+      <div class="score-bar-labels">
+        <span>0 Safe</span><span>50 Medium</span><span>100 Danger</span>
+      </div>
+    </div>
+
+    <!-- ─── RECOMMENDATION BANNER ─── -->
+    <div id="recBanner" class="rec-banner">
+      <span class="rec-icon" id="recIcon">⏳</span>
+      <span id="recText">Loading recommendation…</span>
+    </div>
+
+    <!-- ─── REASONS ─── -->
+    <div class="reasons-wrap" id="reasonsWrap" style="display:none">
+      <button class="reasons-toggle" id="reasonsToggle">
+        <span id="reasonsCount">0 findings</span>
+        <span class="toggle-chevron" id="toggleChevron">▼</span>
+      </button>
+      <ul class="reasons-list" id="reasonsList"></ul>
+    </div>
+
+    <!-- ─── ACTIONS ─── -->
+    <div class="actions">
+      <button id="reportBtn" class="btn ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Report
+      </button>
+      <button id="historyBtn" class="btn ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 1 .5 4"/><polyline points="3 16 3 11 8 11"/></svg>
+        History
+      </button>
+      <button id="rescanBtn" class="btn primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Re-scan
+      </button>
+    </div>
+
+    <!-- ─── FOOTER STATUS ─── -->
+    <footer class="footer">
+      <span id="statusDot" class="status-dot"></span>
+      <span id="statusText">Connecting…</span>
+      <span class="footer-spacer"></span>
+      <span class="footer-model" id="footerModel"></span>
+    </footer>
+  </div>
+
+  <script src="../utils/api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

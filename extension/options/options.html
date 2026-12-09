@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shield AI — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>🛡️ Shield AI Settings</h1>
+
+    <section class="card">
+      <h2>Backend Connection</h2>
+      <label>API Base URL</label>
+      <input id="apiBase" type="text" placeholder="http://localhost:8000" />
+      <label>Account Email</label>
+      <input id="email" type="email" placeholder="you@example.com" />
+      <label>Password</label>
+      <input id="password" type="password" />
+      <button id="loginBtn" class="btn primary">Sign In</button>
+      <span id="loginStatus" class="status"></span>
+    </section>
+
+    <section class="card">
+      <h2>Protection</h2>
+      <label class="toggle"><input type="checkbox" id="autoScan" checked /> Auto-scan every page</label>
+      <label class="toggle"><input type="checkbox" id="notifyHigh" checked /> Notify on high-risk sites</label>
+      <label class="toggle"><input type="checkbox" id="voiceAlerts" /> Voice alerts (bonus feature)</label>
+      <label class="toggle"><input type="checkbox" id="darkMode" checked /> Dark mode</label>
+    </section>
+
+    <section class="card">
+      <h2>Threat Intelligence API Keys</h2>
+      <p class="hint">Optional — used server-side. Configure these in backend/.env instead for production; local override kept for quick testing only.</p>
+      <label>Google Safe Browsing Key</label>
+      <input id="gsbKey" type="text" placeholder="AIza..." />
+      <label>VirusTotal Key</label>
+      <input id="vtKey" type="text" placeholder="..." />
+    </section>
+
+    <button id="saveBtn" class="btn primary wide">Save Settings</button>
+    <span id="saveStatus" class="status"></span>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
